@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>财务管理</title>
     <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="../demo-anime-theme.css?v=20260621-cream2" />
-    <link rel="stylesheet" href="../music-player.css?v=20260824b" />
-    <script defer src="../music-player.js?v=20260824b" data-page="finance"></script>
+    <link rel="stylesheet" href="../assets/demo-anime-theme.css?v=20260621-cream2" />
+    <link rel="stylesheet" href="../assets/music-player.css?v=20260824b" />
+    <script defer src="../assets/music-player.js?v=20260824b" data-page="finance"></script>
   </head>
   <body>
     <main class="app-shell">
@@ -37,7 +37,7 @@
 
         <section class="sidebar-panel">
           <h2>本地数据</h2>
-          <p>所有记录保存在此浏览器的 localStorage，不会上传到服务器。</p>
+          <p>数据保存在当前浏览器中。同步和迁移会使用本机接收器。请只用虚构数据试用。</p>
           <div class="sidebar-actions">
             <button id="exportBtn" class="ghost-button" type="button">导出 JSON</button>
             <button id="clearBtn" class="danger-button" type="button">清空</button>
@@ -400,7 +400,7 @@
       </section>
     </main>
 
-    <script src="../site-auto-backup.js"></script>
+    <script src="../assets/site-auto-backup.js"></script>
     <script src="./app.js?v=20260816-auto-sync"></script>
   </body>
 </html>

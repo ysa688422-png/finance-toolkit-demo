@@ -1,15 +1,15 @@
-const CACHE_NAME = "mobile-voice-ledger-formal-recognition-fix-20261002";
+const CACHE_NAME = "mobile-voice-ledger-formal-offline-assets-v2";
 const APP_SHELL = [
   "./index.html",
-  "./index.html?v=recognition-fix-20261002",
+  "./index.html?v=offline-assets-v2",
   "./styles.css",
-  "./styles.css?v=recognition-fix-20261002",
+  "./styles.css?v=offline-assets-v2",
   "./app.js",
-  "./app.js?v=recognition-fix-20261002",
+  "./app.js?v=offline-assets-v2",
   "./ledger-search.js",
-  "./ledger-search.js?v=recognition-fix-20261002",
-  "./image-ledger-parser.js?v=recognition-fix-20261002",
-  "./image-ledger.js?v=recognition-fix-20261002",
+  "./ledger-search.js?v=offline-assets-v2",
+  "./image-ledger-parser.js?v=offline-assets-v2",
+  "./image-ledger.js?v=offline-assets-v2",
   "./ocr/tesseract.min.js",
   "./ocr/worker.min.js",
   "./ocr/chi_sim.traineddata",
@@ -20,7 +20,7 @@ const APP_SHELL = [
   "./ocr/tesseract-core-relaxedsimd-lstm.wasm.js",
   "./ocr/tesseract-core-relaxedsimd-lstm.wasm",
   "./manifest.json",
-  "./manifest.json?v=recognition-fix-20261002",
+  "./manifest.json?v=offline-assets-v2",
   "./version.json",
   "../icon.svg",
 ];
@@ -68,7 +68,7 @@ async function networkFirstNavigation(request) {
   } catch (_) {
     return (
       (await caches.match(request, { ignoreSearch: true })) ||
-      (await caches.match("./index.html?v=recognition-fix-20261002")) ||
+      (await caches.match("./index.html?v=offline-assets-v2")) ||
       (await caches.match("./index.html")) ||
       (await caches.match("./")) ||
       new Response("手机记账离线页面尚未准备好，请联网打开一次正式页面。", { status: 503, headers: { "Content-Type": "text/plain;charset=utf-8" } })

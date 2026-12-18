@@ -1,16 +1,32 @@
-# 发布前验证
+# 回归测试
 
-以下记录针对 2026-10-04 的初版。当前演示版的测试结果以对应提交的自动检查为准。
+[返回文档目录](README.md) · [查看自动检查配置](../.github/workflows/checks.yml)
 
-- 全部 Python、启动脚本、JSON、JavaScript 及 HTML 内嵌脚本语法检查。
-- 158 处本地 HTML 资源与页面链接检查，没有缺失链接；说明文档的相对链接均有效。
-- 长桥网关 28 项测试：在真实安装的官方 SDK 环境全部通过；未建立账户 context 或读取真实行情、持仓。另一默认环境因未安装 SDK 跳过 1 项原生枚举验证，其余通过。
-- 手机接收器已有 10 项安全测试及新增 6 项本机长桥转发测试通过；包含错误 Host、跨站、LAN、未知接口、固定本机目标、重定向拒绝及服务不可用情况。
-- 手工/長桥汇率的单位方向、反向与交叉换算、缺少币种对、无效数值检查通过。
-- 手机记账周期报表、语音录入、离线更新与语音搜索已有回归检查通过。
-- 初版检查了账本、凭据与备份文件。后续复核扩大到个人化标签、默认数据、示例和图标。
-- 长桥临时本机 HTTP 测试服务均关闭；一次 2 秒网关生命周期检查结束后再次确认初版测试端口无监听。未改动原日常使用目录的页面或服务配置。
+测试使用模拟记录和行情响应。请在独立源码副本中执行，不要设置账户凭据或导入日常数据。
 
-实际认证后的长桥行情、持仓和日历响应尚未验证；使用者须在本机配置自己的凭证与权限。测试没有模拟成交、下单或任何账户写入。
+## 手机记账与汇率
 
-GitHub 仓库内另有自动检查工作流，可在无账户凭证环境验证上述读接口与记账回归。
+在仓库根目录运行。自动检查使用 Node.js 22 和 Python 3.11。
+
+```sh
+python3 手机记账/test_sync_server_security.py
+node 手机记账/voice-ledger-stable/report-periods.test.js
+node 手机记账/voice-ledger-stable/voice-entry.test.js
+node 手机记账/voice-ledger-stable/detail-voice-search.test.js
+node 手机记账/voice-ledger-stable/service-worker.test.js
+node tests/longbridge-rates.test.js
+node tests/special-ledger.test.js
+```
+
+接收器测试使用模拟请求，逐项检查离线清单、旧书签和首页链接。离线脚本检查缓存更新、断网回退和识别资源复用。真实手机上的麦克风、相机、证书信任和离线重开仍需单独验证。
+
+## 只读网关
+
+建议先创建并激活 Python 虚拟环境。下面的测试会在本机回环地址临时监听，使用模拟响应验证接口约定。
+
+```sh
+python3 -m pip install -r requirements-longbridge.txt
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+通过本地检查只能说明示例与接口约定一致。实际行情权限、持仓和在线返回值均未使用个人账户验证。

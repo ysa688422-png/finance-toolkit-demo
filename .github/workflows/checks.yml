@@ -22,7 +22,8 @@ jobs:
       - name: Currency conversion and ledger regression tests
         run: |
           node tests/longbridge-rates.test.js
-          node 手机记账/voice-ledger/report-periods.test.js
-          node 手机记账/voice-ledger/voice-entry.test.js
-          node 手机记账/voice-ledger/service-worker.test.js
-          node 手机记账/voice-ledger/detail-voice-search.test.js
+          node tests/special-ledger.test.js
+          node 手机记账/voice-ledger-stable/report-periods.test.js
+          node 手机记账/voice-ledger-stable/voice-entry.test.js
+          node 手机记账/voice-ledger-stable/service-worker.test.js
+          node 手机记账/voice-ledger-stable/detail-voice-search.test.js

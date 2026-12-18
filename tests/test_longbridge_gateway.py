@@ -315,9 +315,11 @@ class HTTPContractTests(unittest.TestCase):
         self.assertEqual(headers["Location"],quote("/投资工具示例/行情接口示例.html"))
 
     def test_home_link_returns_to_separately_started_receiver(self):
-        status,headers,_ = self.request("/index.html",decode=False)
-        self.assertEqual(status,302)
-        self.assertEqual(headers["Location"],"http://127.0.0.1:24176/")
+        for path in ("/index.html", "/home.html"):
+            with self.subTest(path=path):
+                status, headers, _ = self.request(path, decode=False)
+                self.assertEqual(status, 302)
+                self.assertEqual(headers["Location"], "http://localhost:24176/home.html")
 
     def test_unknown_parameters_and_mutation_routes_are_rejected(self):
         for path,expected in (("/api/longbridge/quotes?symbols=TEST.US&token=demo",400),

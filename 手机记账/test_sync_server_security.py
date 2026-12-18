@@ -176,6 +176,51 @@ class SyncServerSecurityTests(TestCase):
         cross_site.send_error.assert_called_once_with(403)
         reset.assert_not_called()
 
+    def test_bookmarks_and_offline_resources_use_one_copy(self):
+        import json
+        import re
+        from urllib.parse import urljoin
+
+        stable = server.ROOT / "voice-ledger-stable"
+        script = (stable / "sw.js").read_text(encoding="utf-8")
+        shell = re.search(r"const APP_SHELL = (\[.*?\]);", script, re.S).group(1)
+        assets = json.loads(re.sub(r",\s*\]", "]", shell))
+        self.assertIn("./ocr/chi_sim.traineddata", assets)
+        for asset in assets:
+            url = urljoin("/voice-ledger-stable/index.html", asset)
+            path = server.ROOT / url.split("?")[0].lstrip("/")
+            for link in {url, url.replace("/voice-ledger-stable/", "/voice-ledger/")}:
+                with self.subTest(link=link):
+                    page = fake_handler(server.CertHandler, link, "127.0.0.1")
+                    page.do_GET()
+                    page.send_response.assert_called_once_with(200)
+                    self.assertEqual(page.wfile.getvalue(), path.read_bytes())
+
+    def test_shared_files_remain_available_at_both_urls(self):
+        for name in server.SHARED_ASSETS:
+            for url in ("/" + name, "/assets/" + name):
+                with self.subTest(url=url):
+                    page = fake_handler(server.CertHandler, url, "127.0.0.1")
+                    page.do_GET()
+                    page.send_response.assert_called_once_with(200)
+                    self.assertEqual(page.wfile.getvalue(), (server.WORKSPACE / "assets" / name).read_bytes())
+        for path in ("/assets/note.txt", "/assets/../index.html", "/voice-ledger/../sync-server.py"):
+            page = fake_handler(server.CertHandler, path, "127.0.0.1")
+            page.do_GET()
+            page.send_error.assert_called_once_with(404)
+
+    def test_return_links_open_the_desktop_home(self):
+        for folder in ("投资工具示例", "特殊出行与专项收支"):
+            for path in (server.WORKSPACE / folder).glob("*.html"):
+                with self.subTest(file=path.name):
+                    html = path.read_text(encoding="utf-8")
+                    self.assertIn('href="../home.html"', html)
+                    self.assertNotIn('href="../index.html"', html)
+        page = fake_handler(server.CertHandler, "/home.html", "127.0.0.1")
+        page.do_GET()
+        page.send_response.assert_called_once_with(200)
+        self.assertEqual(page.wfile.getvalue(), (server.WORKSPACE / "index.html").read_bytes())
+
     def test_http_certificate_port_is_ca_only_for_lan(self):
         with TemporaryDirectory() as directory:
             cert_path = Path(directory) / "ca.pem"

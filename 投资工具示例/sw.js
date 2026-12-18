@@ -10,7 +10,7 @@ const urlsToCache = [
   './期权复盘示例.html',
   './manifest.json',
   './auto-backup.js',
-  '../demo-anime-theme.css?v=20260621-cream2',
+  '../assets/demo-anime-theme.css?v=20260621-cream2',
   'https://cdn.jsdelivr.net/npm/chart.js'
 ];
 

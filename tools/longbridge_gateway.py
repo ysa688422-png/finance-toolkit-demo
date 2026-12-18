@@ -47,7 +47,7 @@ STATIC_FILES = frozenset({
     "投资工具示例/期权复盘示例.html", "投资工具示例/奖励登记示例.html",
     "投资工具示例/新股申购示例.html", "投资工具示例/资料阅读示例.html",
     "投资工具示例/manifest.json", "投资工具示例/auto-backup.js",
-    "site-auto-backup.js", "music-player.css", "music-player.js", "demo-anime-theme.css",
+    "assets/site-auto-backup.js", "assets/music-player.css", "assets/music-player.js", "assets/demo-anime-theme.css",
     "icon.svg", "投资工具示例/longbridge-rates.js",
     '品牌资产/demo-finance-app-icon.png',
     '品牌资产/角色动图/星澄/gemini-highlight.gif',
@@ -338,8 +338,8 @@ class GatewayHandler(BaseHTTPRequestHandler):
             raise GatewayError(403, "cross_origin_denied", "拒绝跨站读取。")
 
     def _static(self, path):
-        if path in ("/", "/行情接口示例.html", "/index.html"):
-            destination = ("http://127.0.0.1:24176/" if path == "/index.html"
+        if path in ("/", "/行情接口示例.html", "/index.html", "/home.html"):
+            destination = ("http://localhost:24176/home.html" if path in ("/index.html", "/home.html")
                            else quote("/投资工具示例/行情接口示例.html"))
             self.send_response(302)
             self.send_header("Location", destination)
@@ -348,6 +348,8 @@ class GatewayHandler(BaseHTTPRequestHandler):
             self.end_headers()
             return
         relative = path.lstrip("/")
+        if "/" not in relative and f"assets/{relative}" in STATIC_FILES:
+            relative = f"assets/{relative}"
         if relative not in STATIC_FILES:
             raise GatewayError(404, "not_found", "未开放此路径。")
         target = (self.server.static_root / relative).resolve()

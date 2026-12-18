@@ -72,6 +72,11 @@ MIGRATION_DIR.mkdir(parents=True, exist_ok=True)
 CERT_DIR.mkdir(parents=True, exist_ok=True)
 
 
+SHARED_ASSETS = frozenset({
+    "site-auto-backup.js", "demo-anime-theme.css", "music-player.css", "music-player.js",
+})
+
+
 class Handler(BaseHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Referrer-Policy", "no-referrer")
@@ -373,15 +378,14 @@ setTimeout(() => location.replace("/voice-ledger-stable/index.html"), 100);</scr
         if requested == "/home.html":
             file_path = (WORKSPACE / "index.html").resolve()
             allowed_root = WORKSPACE
-        elif decoded == "site-auto-backup.js":
-            file_path = (WORKSPACE / "site-auto-backup.js").resolve()
-            allowed_root = WORKSPACE
-        elif decoded == "demo-anime-theme.css":
-            file_path = (WORKSPACE / "demo-anime-theme.css").resolve()
-            allowed_root = WORKSPACE
-        elif decoded in ["music-player.js", "music-player.css"]:
-            file_path = (WORKSPACE / decoded).resolve()
-            allowed_root = WORKSPACE
+        elif decoded.removeprefix("assets/") in SHARED_ASSETS:
+            # Older cached pages still refer to the four filenames at the root.
+            allowed_root = WORKSPACE / "assets"
+            file_path = (allowed_root / decoded.removeprefix("assets/")).resolve()
+        elif decoded.startswith("voice-ledger/"):
+            # Keep bookmarks working without maintaining a second copy of the app.
+            allowed_root = ROOT / "voice-ledger-stable"
+            file_path = (allowed_root / decoded.removeprefix("voice-ledger/")).resolve()
         elif decoded.startswith("音乐/"):
             file_path = (WORKSPACE / decoded).resolve()
             allowed_root = WORKSPACE / "音乐"

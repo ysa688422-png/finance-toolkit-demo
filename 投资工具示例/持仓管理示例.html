@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>持仓管理示例 - 投资工具示例</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="../site-auto-backup.js"></script>
+    <script src="../assets/site-auto-backup.js"></script>
     <script src="./auto-backup.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../music-player.css?v=20260824b">
-    <script defer src="../music-player.js?v=20260824b" data-page="stocks"></script>
+    <link rel="stylesheet" href="../assets/music-player.css?v=20260824b">
+    <script defer src="../assets/music-player.js?v=20260824b" data-page="stocks"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
@@ -1837,11 +1837,11 @@
 }
 
 </style>
-    <link rel="stylesheet" href="../demo-anime-theme.css?v=20260621-cream2">
+    <link rel="stylesheet" href="../assets/demo-anime-theme.css?v=20260621-cream2">
     <script src="./longbridge-rates.js"></script>
 </head>
 <body>
-<nav data-public-navigation style="padding:10px 20px;background:#f7f1e9;color:#413831;font:14px sans-serif;position:relative;z-index:10"><a href="./index.html">投资工具箱</a> · <a href="./行情接口示例.html">长桥数据</a> · <a href="../index.html">个人财务与投资</a></nav>
+<nav data-public-navigation style="padding:10px 20px;background:#f7f1e9;color:#413831;font:14px sans-serif;position:relative;z-index:10"><a href="./index.html">投资工具箱</a> · <a href="./行情接口示例.html">长桥数据</a> · <a href="../home.html">个人财务与投资</a></nav>
     <!-- 二次元背景 -->
     <div class="anime-bg"></div>
     <!-- ========== 波奇塔 (Pochita) ========== -->
@@ -2503,7 +2503,7 @@
             fetch('http://localhost:24176/api/migration', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ source: 'file-stock-toolbox', page: location.href, rawData })
+                body: JSON.stringify({ source: 'file-stock-toolbox', rawData })
             }).catch(() => {});
         }
 
@@ -4189,7 +4189,7 @@
                 task: '请基于这份股票/期权持仓数据，分析当前组合问题：仓位过重/过轻、板块集中度、融资风险、浮盈亏结构、单票风险，并输出一份持仓诊断报告和调仓建议。',
                 schema: 'codex-stock-portfolio-analysis:v1',
                 generatedAt: new Date().toISOString(),
-                sourcePage: location.href,
+                sourcePage: "持仓管理示例",
                 baseCurrency: 'CNY',
                 exchangeRates,
                 summary: {

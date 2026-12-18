@@ -247,7 +247,7 @@ function migrateLegacyDataIfNeeded() {
   fetch("http://localhost:24176/api/migration", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ source: "file-finance-manager", page: location.href, rawData }),
+    body: JSON.stringify({ source: "file-finance-manager", rawData }),
   }).catch(() => {});
 }
 

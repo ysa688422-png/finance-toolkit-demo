@@ -903,7 +903,6 @@ function migrateLegacyDataIfNeeded() {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       source: "file-mobile-ledger",
-      page: location.href,
       rawData: {
         [STORAGE_KEY]: raw,
         [SYNC_URL_KEY]: localStorage.getItem(SYNC_URL_KEY) || "",

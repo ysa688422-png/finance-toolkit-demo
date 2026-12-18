@@ -9,7 +9,7 @@ const ASSETS = [
   "./styles.css?v=20260905-delete-sync",
   "./app.js?v=20260905-delete-sync",
   "./manifest.json?v=20260905-delete-sync",
-  "../demo-anime-theme.css?v=20260905-delete-sync",
+  "../assets/demo-anime-theme.css?v=20260905-delete-sync",
   "./icon.svg",
 ];
 

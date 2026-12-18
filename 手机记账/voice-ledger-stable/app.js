@@ -7,7 +7,7 @@ const TEST_STORAGE_KEY = "demo_mobile-ledger:voice-mobile-test:v1";
 const MIGRATION_BACKUP_KEY = "demo_mobile-ledger:voice-formal-pre-migration-backup:v1";
 const MIGRATED_AT_KEY = "demo_mobile-ledger:voice-formal-migrated-at:v1";
 const DELETIONS_KEY = "demo_mobile-ledger:deleted-records:v1";
-const APP_VERSION = "unified-mobile-ledger-recognition-fix-20261002";
+const APP_VERSION = "unified-mobile-ledger-offline-assets-v2";
 const SYNC_CHUNK_SIZE = 200;
 const SYNC_INTERVAL_MS = 30000;
 const DESKTOP_REFRESH_INTERVAL_MS = 5000;
@@ -159,7 +159,7 @@ function migrateExistingData() {
 function registerMobileServiceWorker() {
   const localSecureContext = ["127.0.0.1", "localhost"].includes(location.hostname);
   if (!("serviceWorker" in navigator) || (location.protocol !== "https:" && !localSecureContext)) return;
-  navigator.serviceWorker.register("./sw.js?v=recognition-fix-20261002").catch((error) => console.warn("手机记账离线缓存注册失败", error));
+  navigator.serviceWorker.register("./sw.js?v=offline-assets-v2").catch((error) => console.warn("手机记账离线缓存注册失败", error));
 }
 
 async function ensureLatestVersion() {

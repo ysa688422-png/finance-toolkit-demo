@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const source=fs.readFileSync(require.resolve("./sw.js"),"utf8");
-const base="https://example.test/voice-ledger/";
+const base="https://example.test/voice-ledger-stable/";
 const request=(path,extra={}) => ({ url:new URL(path,base).href, method:"GET", mode:"same-origin", ...extra });
 
 function setup({ failAssets=[], offline=false, holdDeletes=false, holdFetch=null }={}) {

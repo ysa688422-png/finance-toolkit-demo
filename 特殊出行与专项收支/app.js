@@ -157,8 +157,18 @@ $("#projectForm").addEventListener("submit", (event) => {
 async function refreshTravelExpenses() {
   const project = activeProject();
   if (!project || project.type !== "travel") { toast("当前不是旅行专项"); return; }
+  if (!project.start || !project.end || project.start > project.end) {
+    toast("请先填写有效的出行起止日期，已保留现有数据");
+    return;
+  }
   const base = location.protocol === "file:" ? "http://localhost:24176" : "..";
-  const paths = [`${base}/财务管理/手机记账同步/手机记账-全部同步.json`, `${base}/财务管理/手机记账同步/手机记账-2026-09-导入财务管理.json`];
+  const directory = `${base}/财务管理/手机记账同步`;
+  const paths = [`${directory}/手机记账-全部同步.json`];
+  // A single monthly export cannot represent an entire cross-month trip.
+  const month = project.start.slice(0, 7);
+  if (/^\d{4}-\d{2}$/.test(month) && project.end.startsWith(month)) {
+    paths.push(`${directory}/手机记账-${month}-导入财务管理.json`);
+  }
   let records;
   for (const path of paths) {
     try { const response = await fetch(`${path}?t=${Date.now()}`, {cache:"no-store"}); if (response.ok) { const json = await response.json(); records = json.records || json; break; } } catch (_) {}
