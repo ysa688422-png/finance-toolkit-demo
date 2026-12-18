@@ -1,0 +1,14 @@
+{
+  "title": "个人财务助理",
+  "scope": "standalone source demo",
+  "published_data": "empty demo only",
+  "excluded": [
+    "真实账本与JSON备份",
+    "私人OCR测试夹具",
+    "密钥、证书、配对令牌",
+    "索引、对话、审计、修改建议",
+    "历史备份和运行日志",
+    "自启守护与定时监视器",
+    "编译应用、音频与私人歌单"
+  ]
+}

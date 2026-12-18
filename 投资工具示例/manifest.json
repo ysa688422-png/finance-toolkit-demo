@@ -1,0 +1,27 @@
+{
+  "name": "投资工具示例",
+  "short_name": "投资示例",
+  "description": "空白的投资管理表单、行情接口和资料阅读示例。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#ff6b9d",
+  "orientation": "portrait",
+  "scope": ".",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "../品牌资产/demo-finance-app-icon.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "categories": [
+    "finance",
+    "productivity",
+    "utilities"
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}
